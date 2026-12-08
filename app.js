@@ -177,15 +177,9 @@
   }
 
   function renderList() {
-    var n = filtered.length;
-    $("ww-count").textContent = n === all.length ? n.toLocaleString() + " recommendations"
-      : n.toLocaleString() + " of " + all.length.toLocaleString() + " recommendations";
     var secs = buildSections();
     sections = {};
     secs.forEach(function (s) { sections[s.key] = s; });
-    $("ww-jump").innerHTML = secs.map(function (s) {
-      return '<a href="#" data-jump="' + s.key + '">' + esc(s.nav) + "</a>";
-    }).join("");
     $("ww-list").innerHTML = secs.length ? secs.map(function (s) {
       var k = s.items.length + (s.items.length === 1 ? " recommendation" : " recommendations") + (s.span ? " · " + s.span : "");
       return '<section class="ww-sec" id="ww-' + s.key + '" data-key="' + s.key + '" data-name="' + esc(s.nav) + '"><p class="ww-kicker">' + k +
@@ -272,11 +266,6 @@
     $("ww-view").addEventListener("click", function (e) {
       var b = e.target.closest("[data-view]"); if (!b || b.dataset.view === state.view) return;
       state.view = b.dataset.view; apply();
-    });
-    $("ww-jump").addEventListener("click", function (e) {
-      var a = e.target.closest("[data-jump]"); if (!a) return;
-      e.preventDefault();
-      $("ww-" + a.dataset.jump).scrollIntoView({ behavior: "smooth" });
     });
     $("ww-list").addEventListener("click", function (e) {
       var b = e.target.closest(".ww-item-h"); if (b) return toggle(b.closest(".ww-item"));
