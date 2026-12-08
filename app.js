@@ -23,8 +23,13 @@
     { name: "Reading", heading: "What to Read", from: ["Reading"] },
     { name: "Music & Audio", heading: "What to Hear", from: ["Audio", "Music"] },
     { name: "Podcasts", heading: "What to Pod", from: ["Podcasts"] },
-    { name: "Other", heading: "What Else", from: [] }
+    // Dave's call (Dec 2026): one-off labels ("What to Eggers", an NBA final…) get no chip and no section of
+    // their own. They stay in the data and turn up only when a search matches them.
+    { name: "Other", heading: "What Else", from: [], searchOnly: true,
+      note: "Matches from Dave’s one-off labels, which only show up in search" }
   ];
+  var SEARCH_ONLY = {};
+  GROUPS.forEach(function (g) { if (g.searchOnly) SEARCH_ONLY[g.name] = true; });
   var FROM = {};
   GROUPS.forEach(function (g) { g.from.forEach(function (c) { FROM[c] = g.name; }); });
   var DOC = /\b(documentary|docuseries)\b/i;
@@ -89,7 +94,7 @@
   function readHash() {
     var h = new URLSearchParams(location.hash.slice(1));
     state.q = h.get("q") || "";
-    state.cats = h.get("cat") ? h.get("cat").split("|") : [];
+    state.cats = (h.get("cat") ? h.get("cat").split("|") : []).filter(function (c) { return !SEARCH_ONLY[c]; });
     state.view = h.get("view") === "date" ? "date" : "category";
   }
   function writeHash() {
@@ -102,6 +107,7 @@
   }
 
   function matches(r, cats, terms) {
+    if (!terms.length && SEARCH_ONLY[r._group]) return false;
     if (cats.length && cats.indexOf(r._group) < 0) return false;
     for (var i = 0; i < terms.length; i++) if (r._hay.indexOf(terms[i]) < 0) return false;
     return true;
@@ -124,7 +130,7 @@
   function renderChips(terms) {
     var counts = {};
     all.forEach(function (r) { if (matches(r, [], terms)) counts[r._group] = (counts[r._group] || 0) + 1; });
-    $("ww-cats").innerHTML = GROUPS.map(function (g) {
+    $("ww-cats").innerHTML = GROUPS.filter(function (g) { return !g.searchOnly; }).map(function (g) {
       var on = state.cats.indexOf(g.name) >= 0, n = counts[g.name] || 0;
       return '<button type="button" class="ww-chip" aria-pressed="' + on + '" data-v="' + esc(g.name) + '"' +
         (n === 0 && !on ? " disabled" : "") + ">" + esc(g.name) + ' <span class="ww-n">' + n + "</span></button>";
