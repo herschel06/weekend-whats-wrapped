@@ -12,16 +12,18 @@
 
   // The sections, in page order. `from` lists the pipeline categories (from Dave's "What to X" labels) that
   // feed each one; "Film & TV" ("What to Watch") is split further by the words in Dave's note (see group()).
+  // `name` is the plain word used on the filter chips and jump links; `heading` is the section title, in Dave's style.
   var GROUPS = [
-    { name: "Books", from: ["Books"] },
-    { name: "Movies", from: ["Movies"] },
-    { name: "TV Shows", from: ["TV & Streaming"] },
-    { name: "Movies & TV", from: [], note: "“What to Watch” picks where Dave’s note doesn’t say whether it’s a film or a series" },
-    { name: "Documentaries", from: ["Documentaries"] },
-    { name: "Reading", from: ["Reading"] },
-    { name: "Music & Audio", from: ["Audio", "Music"] },
-    { name: "Podcasts", from: ["Podcasts"] },
-    { name: "Other", from: [] }
+    { name: "Books", heading: "What to Book", from: ["Books"] },
+    { name: "Movies", heading: "What to Movie", from: ["Movies"] },
+    { name: "TV Shows", heading: "What to Binge", from: ["TV & Streaming"] },
+    { name: "Movies & TV", heading: "What to Watch", from: [],
+      note: "Picks where Dave’s note doesn’t say whether it’s a film or a series" },
+    { name: "Documentaries", heading: "What to Doc", from: ["Documentaries"] },
+    { name: "Reading", heading: "What to Read", from: ["Reading"] },
+    { name: "Music & Audio", heading: "What to Hear", from: ["Audio", "Music"] },
+    { name: "Podcasts", heading: "What to Pod", from: ["Podcasts"] },
+    { name: "Other", heading: "What Else", from: [] }
   ];
   var FROM = {};
   GROUPS.forEach(function (g) { g.from.forEach(function (c) { FROM[c] = g.name; }); });
@@ -161,13 +163,13 @@
     if (state.view === "date") {
       filtered.forEach(function (r) { (by[r.year] = by[r.year] || []).push(r); });
       Object.keys(by).map(Number).sort(function (a, b) { return b - a; }).forEach(function (y) {
-        out.push({ key: "y" + y, title: String(y), items: by[y] });
+        out.push({ key: "y" + y, title: String(y), nav: String(y), items: by[y] });
       });
     } else {
       filtered.forEach(function (r) { (by[r._group] = by[r._group] || []).push(r); });
       GROUPS.forEach(function (g) {
         var rs = by[g.name]; if (!rs) return;
-        out.push({ key: "c-" + slug(g.name), title: g.name, items: rs, note: g.note,
+        out.push({ key: "c-" + slug(g.name), title: g.heading, nav: g.name, items: rs, note: g.note,
                    span: rs[rs.length - 1].year + (rs[0].year !== rs[rs.length - 1].year ? "–" + rs[0].year : "") });
       });
     }
@@ -182,11 +184,11 @@
     sections = {};
     secs.forEach(function (s) { sections[s.key] = s; });
     $("ww-jump").innerHTML = secs.map(function (s) {
-      return '<a href="#" data-jump="' + s.key + '">' + esc(s.title) + "</a>";
+      return '<a href="#" data-jump="' + s.key + '">' + esc(s.nav) + "</a>";
     }).join("");
     $("ww-list").innerHTML = secs.length ? secs.map(function (s) {
       var k = s.items.length + (s.items.length === 1 ? " recommendation" : " recommendations") + (s.span ? " · " + s.span : "");
-      return '<section class="ww-sec" id="ww-' + s.key + '" data-key="' + s.key + '"><p class="ww-kicker">' + k +
+      return '<section class="ww-sec" id="ww-' + s.key + '" data-key="' + s.key + '" data-name="' + esc(s.nav) + '"><p class="ww-kicker">' + k +
         '</p><h2 class="ww-sec-h">' + esc(s.title) + "</h2>" +
         (s.note ? '<p class="ww-sec-note">' + esc(s.note) + "</p>" : "") + sectionBody(s) + "</section>";
     }).join("") : '<p class="ww-empty">Nothing matches. Try a different word or fewer categories.</p>';
