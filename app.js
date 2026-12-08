@@ -1,16 +1,41 @@
 /* Weekend Whats archive: plain JS, no build. Reads data/whats.json (produced by `python -m ndx.whats run`).
    Everything lives under #ww-app with ww- prefixed classes so it can be embedded in a WordPress page as-is.
-   Layout: search, Dave's "What to X" labels as filters, then one big heading per year with a numbered list. */
+   Layout: search, category filters, a By category / By date switch, then one big heading per section
+   (category or year) with a numbered list, 10 lines per section until "View more". */
 (function () {
   "use strict";
   var DATA_URL = (document.currentScript && document.currentScript.dataset.src) || "data/whats.json";
-  var MIN_LABEL = 7;          // labels Dave used fewer times than this are grouped under "Other"
-  var OTHER = "Other";
-  var PER_YEAR = 10;          // lines shown per year before "View more"
+  var PER_SECTION = 10;
   var $ = function (id) { return document.getElementById(id); };
-  var state = { q: "", labels: [] };
-  var all = [], filtered = [], byId = {}, labelTotals = {};
-  var shown = {};             // year -> lines shown; reset whenever the search or labels change
+  var state = { q: "", cats: [], view: "category" };
+  var all = [], filtered = [], byId = {}, sections = {}, shown = {}, lastPickCat = null;
+
+  // The sections, in page order. `from` lists the pipeline categories (from Dave's "What to X" labels) that
+  // feed each one; "Film & TV" ("What to Watch") is split further by the words in Dave's note (see group()).
+  var GROUPS = [
+    { name: "Books", from: ["Books"] },
+    { name: "Movies", from: ["Movies"] },
+    { name: "TV Shows", from: ["TV & Streaming"] },
+    { name: "Movies & TV", from: [], note: "“What to Watch” picks where Dave’s note doesn’t say whether it’s a film or a series" },
+    { name: "Documentaries", from: ["Documentaries"] },
+    { name: "Reading", from: ["Reading"] },
+    { name: "Music & Audio", from: ["Audio", "Music"] },
+    { name: "Podcasts", from: ["Podcasts"] },
+    { name: "Other", from: [] }
+  ];
+  var FROM = {};
+  GROUPS.forEach(function (g) { g.from.forEach(function (c) { FROM[c] = g.name; }); });
+  var DOC = /\b(documentary|docuseries)\b/i;
+  var TV = /\b(series|seasons?|episodes?|miniseries|sitcom|show|binge)\b/i;
+  var FILM = /\b(films?|movies?|in theaters|theatres?|director|directed|biopic|rom-?com)\b/i;
+  function group(r) {
+    if (FROM[r.category]) return FROM[r.category];
+    if (r.category !== "Film & TV") return "Other";
+    var t = r.text || "";
+    if (DOC.test(t)) return "Documentaries";
+    var tv = TV.test(t), film = FILM.test(t);
+    return tv && !film ? "TV Shows" : film && !tv ? "Movies" : "Movies & TV";
+  }
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function fmtDate(iso) { var p = iso.split("-"); return MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0]; }
@@ -18,6 +43,7 @@
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’‘]/g, "'"); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
 
   // Dave's original HTML, reduced to links + emphasis by the pipeline; re-checked here before insertion.
   function safeHtml(html, deadUrls) {
@@ -61,45 +87,45 @@
   function readHash() {
     var h = new URLSearchParams(location.hash.slice(1));
     state.q = h.get("q") || "";
-    state.labels = h.get("label") ? h.get("label").split("|") : [];
+    state.cats = h.get("cat") ? h.get("cat").split("|") : [];
+    state.view = h.get("view") === "date" ? "date" : "category";
   }
   function writeHash() {
     var h = new URLSearchParams();
     if (state.q) h.set("q", state.q);
-    if (state.labels.length) h.set("label", state.labels.join("|"));
+    if (state.cats.length) h.set("cat", state.cats.join("|"));
+    if (state.view === "date") h.set("view", "date");
     var s = h.toString();
     history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
   }
 
-  function matches(r, labels, terms) {
-    if (labels.length && labels.indexOf(r._label) < 0) return false;
+  function matches(r, cats, terms) {
+    if (cats.length && cats.indexOf(r._group) < 0) return false;
     for (var i = 0; i < terms.length; i++) if (r._hay.indexOf(terms[i]) < 0) return false;
     return true;
   }
 
   function apply() {
     var terms = norm(state.q).split(/\s+/).filter(Boolean);
-    filtered = all.filter(function (r) { return matches(r, state.labels, terms); });
+    filtered = all.filter(function (r) { return matches(r, state.cats, terms); });
     shown = {};
-    renderLabels(terms);
+    renderChips(terms);
     renderList();
-    var n = state.labels.length + (state.q ? 1 : 0);
-    $("ww-clear").hidden = !n;
+    $("ww-clear").hidden = !(state.cats.length || state.q);
+    document.querySelectorAll("#ww-view [data-view]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.view === state.view));
+    });
     writeHash();
   }
 
-  // Chip counts follow the search, so you can see what each label would give.
-  function renderLabels(terms) {
+  // Chip counts follow the search, so you can see what each category would give.
+  function renderChips(terms) {
     var counts = {};
-    all.forEach(function (r) { if (matches(r, [], terms)) counts[r._label] = (counts[r._label] || 0) + 1; });
-    var names = Object.keys(labelTotals).sort(function (a, b) {
-      if (a === OTHER || b === OTHER) return a === OTHER ? 1 : -1;
-      return labelTotals[b] - labelTotals[a];
-    });
-    $("ww-labels").innerHTML = names.map(function (l) {
-      var on = state.labels.indexOf(l) >= 0, n = counts[l] || 0;
-      return '<button type="button" class="ww-chip" aria-pressed="' + on + '" data-v="' + esc(l) + '"' +
-        (n === 0 && !on ? " disabled" : "") + ">" + esc(l) + ' <span class="ww-n">' + n + "</span></button>";
+    all.forEach(function (r) { if (matches(r, [], terms)) counts[r._group] = (counts[r._group] || 0) + 1; });
+    $("ww-cats").innerHTML = GROUPS.map(function (g) {
+      var on = state.cats.indexOf(g.name) >= 0, n = counts[g.name] || 0;
+      return '<button type="button" class="ww-chip" aria-pressed="' + on + '" data-v="' + esc(g.name) + '"' +
+        (n === 0 && !on ? " disabled" : "") + ">" + esc(g.name) + ' <span class="ww-n">' + n + "</span></button>";
     }).join("");
   }
 
@@ -117,45 +143,69 @@
       '<a href="' + esc(r.edition) + '" target="_blank" rel="noopener">Read the ' + fmtDate(r.date) + " newsletter ↗</a></p>";
   }
 
+  // In the category view the date leads the grey line; in the date view the category does.
+  function meta(r) {
+    var label = r.label || "Weekend Whats";
+    return state.view === "date" ? r._group + " · " + label + " · " + fmtDate(r.date)
+                                 : fmtDate(r.date) + " · " + label;
+  }
   function item(r) {
     return '<li class="ww-item" data-id="' + esc(r.id) + '">' +
       '<button type="button" class="ww-item-h" aria-expanded="false">' + esc(headline(r)) + "</button>" +
-      '<span class="ww-item-meta">' + esc(r.label || "Weekend Whats") + " · " + fmtDate(r.date) + "</span>" +
+      '<span class="ww-item-meta">' + esc(meta(r)) + "</span>" +
       '<div class="ww-item-more" hidden></div></li>';
+  }
+
+  function buildSections() {
+    var out = [], by = {};
+    if (state.view === "date") {
+      filtered.forEach(function (r) { (by[r.year] = by[r.year] || []).push(r); });
+      Object.keys(by).map(Number).sort(function (a, b) { return b - a; }).forEach(function (y) {
+        out.push({ key: "y" + y, title: String(y), items: by[y] });
+      });
+    } else {
+      filtered.forEach(function (r) { (by[r._group] = by[r._group] || []).push(r); });
+      GROUPS.forEach(function (g) {
+        var rs = by[g.name]; if (!rs) return;
+        out.push({ key: "c-" + slug(g.name), title: g.name, items: rs, note: g.note,
+                   span: rs[rs.length - 1].year + (rs[0].year !== rs[rs.length - 1].year ? "–" + rs[0].year : "") });
+      });
+    }
+    return out;
   }
 
   function renderList() {
     var n = filtered.length;
     $("ww-count").textContent = n === all.length ? n.toLocaleString() + " recommendations"
       : n.toLocaleString() + " of " + all.length.toLocaleString() + " recommendations";
-    var years = {};
-    filtered.forEach(function (r) { (years[r.year] = years[r.year] || []).push(r); });
-    var ys = Object.keys(years).map(Number).sort(function (a, b) { return b - a; });
-    $("ww-years").innerHTML = ys.map(function (y) { return '<a href="#" data-year="' + y + '">' + y + "</a>"; }).join("");
-    $("ww-list").innerHTML = ys.length ? ys.map(function (y) {
-      var rs = years[y];
-      return '<section class="ww-year" id="ww-y' + y + '" data-year="' + y + '"><p class="ww-kicker">' + rs.length +
-        (rs.length === 1 ? " recommendation" : " recommendations") + '</p><h2 class="ww-year-h">' + y + "</h2>" +
-        yearBody(y, rs) + "</section>";
-    }).join("") : '<p class="ww-empty">Nothing matches. Try a different word or fewer labels.</p>';
-    yearsCache = years;
+    var secs = buildSections();
+    sections = {};
+    secs.forEach(function (s) { sections[s.key] = s; });
+    $("ww-jump").innerHTML = secs.map(function (s) {
+      return '<a href="#" data-jump="' + s.key + '">' + esc(s.title) + "</a>";
+    }).join("");
+    $("ww-list").innerHTML = secs.length ? secs.map(function (s) {
+      var k = s.items.length + (s.items.length === 1 ? " recommendation" : " recommendations") + (s.span ? " · " + s.span : "");
+      return '<section class="ww-sec" id="ww-' + s.key + '" data-key="' + s.key + '"><p class="ww-kicker">' + k +
+        '</p><h2 class="ww-sec-h">' + esc(s.title) + "</h2>" +
+        (s.note ? '<p class="ww-sec-note">' + esc(s.note) + "</p>" : "") + sectionBody(s) + "</section>";
+    }).join("") : '<p class="ww-empty">Nothing matches. Try a different word or fewer categories.</p>';
   }
 
-  var yearsCache = {};
-  function yearBody(y, rs) {
-    var n = Math.min(shown[y] || PER_YEAR, rs.length), left = rs.length - n;
+  function sectionBody(s) {
+    var rs = s.items, n = Math.min(shown[s.key] || PER_SECTION, rs.length), left = rs.length - n;
     return '<ol class="ww-items">' + rs.slice(0, n).map(item).join("") + "</ol>" +
-      (left > 0 ? '<p class="ww-year-more"><button type="button" class="ww-more-btn" data-more="' + y + '">View more</button>' +
-        '<button type="button" class="ww-link" data-all="' + y + '">View all ' + rs.length + "</button></p>"
-        : rs.length > PER_YEAR ? '<p class="ww-year-more"><button type="button" class="ww-link" data-less="' + y +
+      (left > 0 ? '<p class="ww-sec-more"><button type="button" class="ww-more-btn" data-more="' + s.key + '">View more</button>' +
+        '<button type="button" class="ww-link" data-all="' + s.key + '">View all ' + rs.length + "</button></p>"
+        : rs.length > PER_SECTION ? '<p class="ww-sec-more"><button type="button" class="ww-link" data-less="' + s.key +
           '">Show fewer</button></p>' : "");
   }
-  function redrawYear(y, n) {
-    shown[y] = n;
-    var sec = $("ww-y" + y), open = {};
+  function redraw(key, n) {
+    shown[key] = n;
+    var sec = $("ww-" + key), open = {};
     sec.querySelectorAll('.ww-item-h[aria-expanded="true"]').forEach(function (b) { open[b.closest(".ww-item").dataset.id] = 1; });
-    sec.querySelectorAll(".ww-items, .ww-year-more").forEach(function (el) { el.remove(); });
-    sec.insertAdjacentHTML("beforeend", yearBody(y, yearsCache[y]));
+    sec.querySelectorAll(".ww-items, .ww-sec-more").forEach(function (el) { el.remove(); });
+    sec.insertAdjacentHTML("beforeend", sectionBody(sections[key]));
     sec.querySelectorAll(".ww-item").forEach(function (li) { if (open[li.dataset.id]) toggle(li, true); });
   }
 
@@ -167,28 +217,33 @@
     btn.setAttribute("aria-expanded", String(open));
   }
 
+  // Pick a category first, then a recommendation in it, so picks vary across books, shows, music and so on
+  // (never the same category twice running, when there's a choice). "Other" only when nothing else is left.
   function randomPick() {
-    var pool = filtered.length ? filtered : all;
-    var r = pool[Math.floor(Math.random() * pool.length)];
+    var pool = filtered.length ? filtered : all, by = {};
+    pool.forEach(function (r) { (by[r._group] = by[r._group] || []).push(r); });
+    var cats = Object.keys(by), main = cats.filter(function (c) { return c !== "Other"; });
+    if (main.length) cats = main;
+    if (cats.length > 1) cats = cats.filter(function (c) { return c !== lastPickCat; });
+    var c = cats[Math.floor(Math.random() * cats.length)], rs = by[c];
+    var r = rs[Math.floor(Math.random() * rs.length)];
+    lastPickCat = c;
     var box = $("ww-pick");
     box.innerHTML = '<button type="button" class="ww-x" data-act="close" aria-label="Close">×</button>' +
       '<p class="ww-kicker">A random pick' + (pool.length === all.length ? "" : " from your results") +
       ' · <button type="button" class="ww-link" data-act="again">Another one</button></p>' +
-      '<h3 class="ww-pick-h">' + esc(headline(r)) + '</h3><p class="ww-item-meta">' + esc(r.label || "Weekend Whats") +
-      " · " + fmtDate(r.date) + "</p>" + details(r);
+      '<h3 class="ww-pick-h">' + esc(headline(r)) + '</h3><p class="ww-item-meta">' + esc(r._group + " · " +
+      (r.label || "Weekend Whats") + " · " + fmtDate(r.date)) + "</p>" + details(r);
     box.hidden = false;
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   var timer;
   function init(data) {
-    var raw = {};
-    data.recommendations.forEach(function (r) { var l = r.label || OTHER; raw[l] = (raw[l] || 0) + 1; });
     all = data.recommendations.map(function (r, i) {
       r._i = i;
-      r._label = r.label && raw[r.label] >= MIN_LABEL ? r.label : OTHER;
-      r._hay = norm([r.title, r.label, r.category, r.text, r.link_text, r.section].join(" "));
-      labelTotals[r._label] = (labelTotals[r._label] || 0) + 1;
+      r._group = group(r);
+      r._hay = norm([r.title, r.label, r.category, r._group, r.text, r.link_text, r.section].join(" "));
       byId[r.id] = r;
       return r;
     }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : a._i - b._i; });
@@ -205,24 +260,28 @@
       timer = setTimeout(function () { state.q = $("ww-q").value.trim(); apply(); }, 150);
     });
     $("ww-random").addEventListener("click", randomPick);
-    $("ww-clear").addEventListener("click", function () { state.q = ""; state.labels = []; $("ww-q").value = ""; apply(); });
-    $("ww-labels").addEventListener("click", function (e) {
+    $("ww-clear").addEventListener("click", function () { state.q = ""; state.cats = []; $("ww-q").value = ""; apply(); });
+    $("ww-cats").addEventListener("click", function (e) {
       var b = e.target.closest(".ww-chip"); if (!b) return;
-      var i = state.labels.indexOf(b.dataset.v);
-      if (i >= 0) state.labels.splice(i, 1); else state.labels.push(b.dataset.v);
+      var i = state.cats.indexOf(b.dataset.v);
+      if (i >= 0) state.cats.splice(i, 1); else state.cats.push(b.dataset.v);
       apply();
     });
-    $("ww-years").addEventListener("click", function (e) {
-      var a = e.target.closest("[data-year]"); if (!a) return;
+    $("ww-view").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-view]"); if (!b || b.dataset.view === state.view) return;
+      state.view = b.dataset.view; apply();
+    });
+    $("ww-jump").addEventListener("click", function (e) {
+      var a = e.target.closest("[data-jump]"); if (!a) return;
       e.preventDefault();
-      $("ww-y" + a.dataset.year).scrollIntoView({ behavior: "smooth" });
+      $("ww-" + a.dataset.jump).scrollIntoView({ behavior: "smooth" });
     });
     $("ww-list").addEventListener("click", function (e) {
       var b = e.target.closest(".ww-item-h"); if (b) return toggle(b.closest(".ww-item"));
-      var m = e.target.closest("[data-more]"); if (m) return redrawYear(m.dataset.more, (shown[m.dataset.more] || PER_YEAR) + PER_YEAR);
-      var a = e.target.closest("[data-all]"); if (a) return redrawYear(a.dataset.all, Infinity);
+      var m = e.target.closest("[data-more]"); if (m) return redraw(m.dataset.more, (shown[m.dataset.more] || PER_SECTION) + PER_SECTION);
+      var a = e.target.closest("[data-all]"); if (a) return redraw(a.dataset.all, Infinity);
       var l = e.target.closest("[data-less]");
-      if (l) { redrawYear(l.dataset.less, PER_YEAR); $("ww-y" + l.dataset.less).scrollIntoView({ behavior: "smooth" }); }
+      if (l) { redraw(l.dataset.less, PER_SECTION); $("ww-" + l.dataset.less).scrollIntoView({ behavior: "smooth" }); }
     });
     $("ww-pick").addEventListener("click", function (e) {
       var a = e.target.closest("[data-act]"); if (!a) return;

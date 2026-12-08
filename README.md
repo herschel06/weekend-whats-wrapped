@@ -4,11 +4,14 @@
 
 Every Weekend Whats recommendation from NextDraft since July 2016 (1,420 picks), in one browsable page.
 
-- **Years** are the big headings, newest first. Each shows its 10 latest picks; **View more** / **View all** opens the rest.
-- **Dave's labels** ("What to Watch", "What to Book", "What to Doc"…) are the filters. Labels used fewer than 7 times are grouped under **Other**.
-- **Search** covers titles, labels and Dave's notes, and works together with the labels.
+- **Categories** are the big headings: Books, Movies, TV Shows, Movies & TV, Documentaries, Reading, Music & Audio,
+  Podcasts, Other. Each shows its 10 newest picks; **View more** / **View all** opens the rest.
+- **By date** switches to one section per year instead.
+- Categories come from Dave's "What to X" labels. "What to Watch" picks go to Movies or TV Shows by the words in Dave's
+  note (film/movie vs. series/season); those that don't say are under **Movies & TV**.
+- **Search** covers titles, labels and Dave's notes, and works together with the category filters.
 - **Click any pick** to read Dave's original note, with a link to the item and to that week's newsletter.
-- **Surprise me** shows a random pick from whatever is on screen.
+- **Surprise me** shows a random pick from whatever is on screen, rotating through the categories.
 
 Links were checked on Dec 5, 2026; links that no longer work are shown dotted and grey.
 

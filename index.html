@@ -24,8 +24,12 @@
       <span class="ww-sr">Search</span>
       <input id="ww-q" type="search" placeholder="Search" autocomplete="off">
     </label>
-    <div id="ww-labels" class="ww-chips" role="group" aria-label="Dave's labels"></div>
-    <nav id="ww-years" class="ww-years" aria-label="Jump to year"></nav>
+    <div id="ww-cats" class="ww-chips" role="group" aria-label="Categories"></div>
+    <div id="ww-view" class="ww-view" role="group" aria-label="Organize by">
+      <button type="button" data-view="category" aria-pressed="true">By category</button>
+      <button type="button" data-view="date" aria-pressed="false">By date</button>
+    </div>
+    <nav id="ww-jump" class="ww-jump" aria-label="Jump to section"></nav>
     <div class="ww-meta">
       <p id="ww-count" aria-live="polite"></p>
       <button id="ww-clear" class="ww-link" type="button" hidden>Clear</button>
