@@ -8,6 +8,7 @@
   var PER_SECTION = 10;
   var $ = function (id) { return document.getElementById(id); };
   var state = { q: "", cats: [], view: "category" };
+  var moreOpen = false;      // whether the "More" category chips are showing
   var all = [], filtered = [], byId = {}, sections = {}, shown = {}, lastPickCat = null;
 
   // The sections, in page order. `from` lists the pipeline categories (from Dave's "What to X" labels) that
@@ -22,11 +23,12 @@
     { name: "Documentaries", heading: "What to Doc", from: ["Documentaries"] },
     { name: "Reading", heading: "What to Read", from: ["Reading"] },
     { name: "Music & Audio", heading: "What to Hear", from: ["Audio", "Music"] },
-    { name: "Podcasts", heading: "What to Pod", from: ["Podcasts"] },
+    // `more`: the chip sits behind the "More" button (less important categories). The section still shows.
+    { name: "Podcasts", heading: "What to Pod", from: ["Podcasts"], more: true },
     // Sections Dave added when hand-sorting the one-off labels; they hold only hand-sorted picks.
-    { name: "Food", heading: "What to Eat", from: [] },
-    { name: "Clothes", heading: "What to Wear", from: [] },
-    { name: "Products", heading: "What to Buy", from: [] },
+    { name: "Food", heading: "What to Eat", from: [], more: true },
+    { name: "Clothes", heading: "What to Wear", from: [], more: true },
+    { name: "Products", heading: "What to Buy", from: [], more: true },
     // Dave's call (Dec 2026): one-off labels ("What to Eggers", an NBA final…) get no chip and no section of
     // their own. They stay in the data and turn up only when a search matches them.
     { name: "Other", heading: "What Else", from: [], searchOnly: true,
@@ -140,11 +142,18 @@
     all.forEach(function (r) { if (matches(r, [], terms)) counts[r._group] = (counts[r._group] || 0) + 1; });
     var totals = {};  // categories with nothing in them at all (e.g. Movies & TV once hand-sorted) get no chip
     all.forEach(function (r) { totals[r._group] = (totals[r._group] || 0) + 1; });
-    $("ww-cats").innerHTML = GROUPS.filter(function (g) { return !g.searchOnly && totals[g.name]; }).map(function (g) {
+    var shownGroups = GROUPS.filter(function (g) { return !g.searchOnly && totals[g.name]; });
+    var main = shownGroups.filter(function (g) { return !g.more; }), extra = shownGroups.filter(function (g) { return g.more; });
+    // Keep "More" open while one of its categories is selected, so the active filter stays visible.
+    var open = moreOpen || extra.some(function (g) { return state.cats.indexOf(g.name) >= 0; });
+    function chip(g) {
       var on = state.cats.indexOf(g.name) >= 0, n = counts[g.name] || 0;
       return '<button type="button" class="ww-chip" aria-pressed="' + on + '" data-v="' + esc(g.name) + '"' +
         (n === 0 && !on ? " disabled" : "") + ">" + esc(g.name) + ' <span class="ww-n">' + n + "</span></button>";
-    }).join("");
+    }
+    $("ww-cats").innerHTML = main.map(chip).join("") +
+      (extra.length ? '<button type="button" class="ww-chip ww-more-chip" data-more-toggle aria-expanded="' + open + '">' +
+        (open ? "Less ▴" : "More ▾") + "</button>" + (open ? extra.map(chip).join("") : "") : "");
   }
 
   function details(r) {
@@ -273,6 +282,13 @@
     $("ww-random").addEventListener("click", randomPick);
     $("ww-clear").addEventListener("click", function () { state.q = ""; state.cats = []; $("ww-q").value = ""; apply(); });
     $("ww-cats").addEventListener("click", function (e) {
+      if (e.target.closest("[data-more-toggle]")) {
+        var extraOn = GROUPS.some(function (g) { return g.more && state.cats.indexOf(g.name) >= 0; });
+        moreOpen = !(moreOpen || extraOn);
+        // Closing "More" also clears any of its categories that were selected.
+        if (!moreOpen) state.cats = state.cats.filter(function (c) { return !GROUPS.some(function (g) { return g.more && g.name === c; }); });
+        return apply();
+      }
       var b = e.target.closest(".ww-chip"); if (!b) return;
       var i = state.cats.indexOf(b.dataset.v);
       if (i >= 0) state.cats.splice(i, 1); else state.cats.push(b.dataset.v);
