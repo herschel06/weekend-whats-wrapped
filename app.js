@@ -23,6 +23,10 @@
     { name: "Reading", heading: "What to Read", from: ["Reading"] },
     { name: "Music & Audio", heading: "What to Hear", from: ["Audio", "Music"] },
     { name: "Podcasts", heading: "What to Pod", from: ["Podcasts"] },
+    // Sections Dave added when hand-sorting the one-off labels; they hold only hand-sorted picks.
+    { name: "Food", heading: "What to Eat", from: [] },
+    { name: "Clothes", heading: "What to Wear", from: [] },
+    { name: "Products", heading: "What to Buy", from: [] },
     // Dave's call (Dec 2026): one-off labels ("What to Eggers", an NBA final…) get no chip and no section of
     // their own. They stay in the data and turn up only when a search matches them.
     { name: "Other", heading: "What Else", from: [], searchOnly: true,
