@@ -21,9 +21,11 @@ body { margin: 0; background: #fff; color: var(--ww-ink); }
 .ww-dek { margin: 0 auto; color: var(--ww-muted); max-width: 52ch; }
 
 .ww-controls { display: grid; gap: 16px; margin-bottom: 10px; }
-.ww-search { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
-.ww-search input { width: 100%; padding: 12px 12px; border: 1px solid var(--ww-muted); border-radius: 2px; background: var(--ww-bg); font-size: 19px; }
-.ww-search input:focus { border-color: var(--ww-teal); outline: none; }
+/* Search is secondary: small, light, below the categories and buttons. */
+.ww-search { display: block; width: 100%; max-width: 260px; margin: 0 auto; }
+.ww .ww-search input { width: 100%; padding: 6px 12px; border: 1px solid var(--ww-line); border-radius: 999px; background: var(--ww-bg); font-size: 14px; color: var(--ww-ink-2); }
+.ww .ww-search input::placeholder { color: var(--ww-faint); }
+.ww .ww-search input:focus { border-color: var(--ww-teal); outline: none; }
 .ww-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .ww-chip { border: 1px solid var(--ww-line); background: var(--ww-bg); border-radius: 999px; padding: 4px 11px; cursor: pointer; font-size: 14.5px; line-height: 1.3; }
 .ww-chip:hover:not(:disabled) { border-color: var(--ww-teal); }
