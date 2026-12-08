@@ -4,7 +4,7 @@
 
 Every Weekend Whats recommendation from NextDraft since July 2016 (1,420 picks), in one browsable page.
 
-- **Categories** are the sections, titled in Dave's style ("What to Book", "What to Movie", "What to Binge"…) while the filters use plain names: Books, Movies, TV Shows, Documentaries, Reading, Music & Audio, Podcasts, Food, Clothes, Products.
+- **Categories** are the sections, titled in Dave's style ("What to Book", "What to Movie", "What to Binge"…) while the filters use plain names: Books, Movies, TV Shows, Documentaries, Reads, Music & Audio, Podcasts, Food, Clothes, Products.
   Each shows its 10 newest picks; **View more** / **View all** opens the rest.
 - Picks with one-off labels (e.g. "What to Eggers") were sorted into categories by hand. The ones Dave chose to keep
   hidden (e.g. an old NBA final) don't appear while browsing, only when a search matches them, under **What Else**.

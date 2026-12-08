@@ -21,7 +21,8 @@
     { name: "Movies & TV", heading: "What to Watch", from: [],
       note: "Picks where Dave’s note doesn’t say whether it’s a film or a series" },
     { name: "Documentaries", heading: "What to Doc", from: ["Documentaries"] },
-    { name: "Reading", heading: "What to Read", from: ["Reading"] },
+    // `label` (if set) is what the page shows; `name` stays the key used by the overrides file and links.
+    { name: "Reading", label: "Reads", heading: "What to Read", from: ["Reading"] },
     { name: "Music & Audio", heading: "What to Hear", from: ["Audio", "Music"] },
     // `more`: the chip sits behind the "More" button (less important categories). The section still shows.
     { name: "Podcasts", heading: "What to Pod", from: ["Podcasts"], more: true },
@@ -34,6 +35,8 @@
     { name: "Other", heading: "What Else", from: [], searchOnly: true,
       note: "Matches from Dave’s one-off labels, which only show up in search" }
   ];
+  var LABEL = {};
+  GROUPS.forEach(function (g) { LABEL[g.name] = g.label || g.name; });
   var SEARCH_ONLY = {};
   GROUPS.forEach(function (g) { if (g.searchOnly) SEARCH_ONLY[g.name] = true; });
   var FROM = {};
@@ -149,7 +152,7 @@
     function chip(g) {
       var on = state.cats.indexOf(g.name) >= 0, n = counts[g.name] || 0;
       return '<button type="button" class="ww-chip" aria-pressed="' + on + '" data-v="' + esc(g.name) + '"' +
-        (n === 0 && !on ? " disabled" : "") + ">" + esc(g.name) + ' <span class="ww-n">' + n + "</span></button>";
+        (n === 0 && !on ? " disabled" : "") + ">" + esc(LABEL[g.name]) + ' <span class="ww-n">' + n + "</span></button>";
     }
     $("ww-cats").innerHTML = main.map(chip).join("") +
       (extra.length ? '<button type="button" class="ww-chip ww-more-chip" data-more-toggle aria-expanded="' + open + '">' +
@@ -173,7 +176,7 @@
   // In the category view the date leads the grey line; in the date view the category does.
   function meta(r) {
     var label = r.label || "Weekend Whats";
-    return state.view === "date" ? r._group + " · " + label + " · " + fmtDate(r.date)
+    return state.view === "date" ? LABEL[r._group] + " · " + label + " · " + fmtDate(r.date)
                                  : fmtDate(r.date) + " · " + label;
   }
   function item(r) {
@@ -252,7 +255,7 @@
     var box = $("ww-pick");
     box.innerHTML = '<button type="button" class="ww-x" data-act="close" aria-label="Close">×</button>' +
       '<p class="ww-kicker">A random pick' + (pool.length === all.length ? "" : " from your results") + "</p>" +
-      '<h3 class="ww-pick-h">' + esc(headline(r)) + '</h3><p class="ww-item-meta">' + esc(r._group + " · " +
+      '<h3 class="ww-pick-h">' + esc(headline(r)) + '</h3><p class="ww-item-meta">' + esc(LABEL[r._group] + " · " +
       (r.label || "Weekend Whats") + " · " + fmtDate(r.date)) + "</p>" + details(r);
     box.hidden = false;
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
