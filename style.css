@@ -21,9 +21,9 @@ body { margin: 0; background: #fff; color: var(--ww-ink); }
 .ww-dek { margin: 0 auto; color: var(--ww-muted); max-width: 52ch; }
 
 .ww-controls { display: grid; gap: 16px; margin-bottom: 10px; }
-/* Search is secondary: small, light, below the categories and buttons. */
-.ww-search { display: block; width: 100%; max-width: 260px; margin: 0 auto; }
-.ww .ww-search input { width: 100%; padding: 6px 12px; border: 1px solid var(--ww-line); border-radius: 999px; background: var(--ww-bg); font-size: 14px; color: var(--ww-ink-2); }
+/* Search is secondary: a small, light box in the button row, right of Surprise me. */
+.ww-search { display: block; width: 190px; margin: 0; }
+.ww .ww-search input { width: 100%; padding: 8px 14px; border: 1px solid var(--ww-line); border-radius: 999px; background: var(--ww-bg); font-size: 14px; color: var(--ww-ink-2); }
 .ww .ww-search input::placeholder { color: var(--ww-faint); }
 .ww .ww-search input:focus { border-color: var(--ww-teal); outline: none; }
 .ww-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
