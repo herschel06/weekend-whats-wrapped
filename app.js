@@ -35,7 +35,11 @@
   var DOC = /\b(documentary|docuseries)\b/i;
   var TV = /\b(series|seasons?|episodes?|miniseries|sitcom|show|binge)\b/i;
   var FILM = /\b(films?|movies?|in theaters|theatres?|director|directed|biopic|rom-?com)\b/i;
+  // Hand-sorted picks (data/category_overrides.json, from the sorting spreadsheets) win over everything below.
+  var OVERRIDES = {};
   function group(r) {
+    var o = OVERRIDES[r.id];
+    if (o && GROUPS.some(function (g) { return g.name === o.section; })) return o.section;
     if (FROM[r.category]) return FROM[r.category];
     if (r.category !== "Film & TV") return "Other";
     var t = r.text || "";
@@ -130,7 +134,9 @@
   function renderChips(terms) {
     var counts = {};
     all.forEach(function (r) { if (matches(r, [], terms)) counts[r._group] = (counts[r._group] || 0) + 1; });
-    $("ww-cats").innerHTML = GROUPS.filter(function (g) { return !g.searchOnly; }).map(function (g) {
+    var totals = {};  // categories with nothing in them at all (e.g. Movies & TV once hand-sorted) get no chip
+    all.forEach(function (r) { totals[r._group] = (totals[r._group] || 0) + 1; });
+    $("ww-cats").innerHTML = GROUPS.filter(function (g) { return !g.searchOnly && totals[g.name]; }).map(function (g) {
       var on = state.cats.indexOf(g.name) >= 0, n = counts[g.name] || 0;
       return '<button type="button" class="ww-chip" aria-pressed="' + on + '" data-v="' + esc(g.name) + '"' +
         (n === 0 && !on ? " disabled" : "") + ">" + esc(g.name) + ' <span class="ww-n">' + n + "</span></button>";
@@ -287,10 +293,14 @@
     window.addEventListener("hashchange", function () { readHash(); $("ww-q").value = state.q; apply(); });
   }
 
-  fetch(DATA_URL).then(function (r) {
+  // The overrides file is optional: if it's missing or broken, the page still works with the automatic sorting.
+  var OVERRIDES_URL = DATA_URL.replace(/[^/]*$/, "category_overrides.json");
+  var overrides = fetch(OVERRIDES_URL).then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) { OVERRIDES = (j && j.overrides) || {}; }).catch(function () {});
+  Promise.all([fetch(DATA_URL).then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
-  }).then(init).catch(function (e) {
+  }), overrides]).then(function (res) { init(res[0]); }).catch(function (e) {
     $("ww-list").innerHTML = '<p class="ww-empty">Couldn’t load the archive data (' + esc(e.message) + ").</p>";
   });
 })();

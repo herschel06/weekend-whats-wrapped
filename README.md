@@ -4,13 +4,16 @@
 
 Every Weekend Whats recommendation from NextDraft since July 2016 (1,420 picks), in one browsable page.
 
-- **Categories** are the sections, titled in Dave's style ("What to Book", "What to Movie", "What to Binge"…) while the filters use plain names: Books, Movies, TV Shows, Movies & TV, Documentaries, Reading, Music & Audio,
+- **Categories** are the sections, titled in Dave's style ("What to Book", "What to Movie", "What to Binge"…) while the filters use plain names: Books, Movies, TV Shows, Documentaries, Reading, Music & Audio,
   Podcasts. Each shows its 10 newest picks; **View more** / **View all** opens the rest.
 - Picks with one-off labels (e.g. "What to Eggers") have no category of their own: they don't appear while browsing,
   only when a search matches them, under **What Else**.
 - **By date** switches to one section per year instead.
 - Categories come from Dave's "What to X" labels. "What to Watch" picks go to Movies or TV Shows by the words in Dave's
-  note (film/movie vs. series/season); those that don't say are under **Movies & TV**.
+  note (film/movie vs. series/season). The ones the note didn't settle were sorted by hand.
+- **Hand-sorted picks** are listed in `data/category_overrides.json` (recommendation id → section) and win over the
+  automatic sorting. A "What to Watch" pick that is neither hand-sorted nor clear from the note shows under
+  **Movies & TV**, which only appears when there is something in it.
 - **Search** covers titles, labels and Dave's notes, and works together with the category filters.
 - **Click any pick** to read Dave's original note, with a link to the item and to that week's newsletter.
 - **Surprise me** shows a random pick from whatever is on screen, rotating through the categories.

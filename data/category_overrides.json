@@ -1,0 +1,353 @@
+{
+ "_about": "Manual category fixes from the sorting spreadsheets, applied by app.js on top of whats.json (recommendation id -> section name).",
+ "overrides": {
+  "n20261120-35169-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20260925-34871-3": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20260731-34605-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20260529-34299-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20260508-34150-1": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20260417-34018-2": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20260313-33830-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20260306-33790-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20251205-33412-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250926-33090-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250912-33034-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250711-32800-1": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250523-32543-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250516-32505-1": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250509-32468-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250418-32362-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250228-32115-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250214-32036-2": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20250207-31999-0": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20241220-31800-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20241025-31556-1": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20240510-30810-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20240426-30719-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20240322-30549-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20240126-30219-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20240119-30183-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20240112-30155-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20231215-30084-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20231110-29930-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20230922-29710-0": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20230811-29492-1": {
+   "section": "Documentaries",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20230616-29299-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20230512-29131-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20230324-28889-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20230310-28817-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20221202-28423-2": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20220902-28000-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20220617-27702-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20220513-27541-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20220422-27436-2": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20220408-27387-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20220218-27146-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20220128-27046-2": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20211119-26630-0": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20211112-26574-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20211015-26321-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20211008-26273-2": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20211001-26213-2": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20210917-26064-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20210827-25922-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20210730-25645-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20210702-25424-0": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20210625-25368-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20210618-25324-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20210611-25258-0": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20210305-24496-2": {
+   "section": "Documentaries",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20201211-23927-2": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20201204-23869-1": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20201009-23407-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200925-23292-1": {
+   "section": "Documentaries",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200918-23222-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200717-22528-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200710-22446-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200619-22211-1": {
+   "section": "Documentaries",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200522-21876-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200508-21714-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200417-21480-2": {
+   "section": "Music & Audio",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200117-20566-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20200110-20511-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20190816-19517-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20190201-18163-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20190104-17954-1": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20181102-17568-3": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20180518-16411-2": {
+   "section": "Music & Audio",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20180316-15980-1": {
+   "section": "Documentaries",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20180309-15925-1": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20180209-15735-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20180202-15680-3": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20171110-15182-2": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20171013-14962-1": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20170818-14571-3": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20170602-13997-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20170519-13890-1": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20170505-13771-1": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20170428-13694-0": {
+   "section": "TV Shows",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20170324-13406-1": {
+   "section": "Movies",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  },
+  "n20161223-12797-1": {
+   "section": "Reading",
+   "source": "movies_and_tv_to_sort.xlsx (Dec 2026)"
+  }
+ }
+}
