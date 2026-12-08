@@ -242,8 +242,7 @@
     lastPickCat = c;
     var box = $("ww-pick");
     box.innerHTML = '<button type="button" class="ww-x" data-act="close" aria-label="Close">×</button>' +
-      '<p class="ww-kicker">A random pick' + (pool.length === all.length ? "" : " from your results") +
-      ' · <button type="button" class="ww-link" data-act="again">Another one</button></p>' +
+      '<p class="ww-kicker">A random pick' + (pool.length === all.length ? "" : " from your results") + "</p>" +
       '<h3 class="ww-pick-h">' + esc(headline(r)) + '</h3><p class="ww-item-meta">' + esc(r._group + " · " +
       (r.label || "Weekend Whats") + " · " + fmtDate(r.date)) + "</p>" + details(r);
     box.hidden = false;
@@ -292,7 +291,7 @@
     });
     $("ww-pick").addEventListener("click", function (e) {
       var a = e.target.closest("[data-act]"); if (!a) return;
-      if (a.dataset.act === "again") randomPick(); else { $("ww-pick").hidden = true; $("ww-pick").innerHTML = ""; }
+      if (a.dataset.act === "close") { $("ww-pick").hidden = true; $("ww-pick").innerHTML = ""; }
     });
     window.addEventListener("hashchange", function () { readHash(); $("ww-q").value = state.q; apply(); });
   }
