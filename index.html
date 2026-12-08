@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekend Whats Archive</title>
+<meta name="description" content="Every Weekend Whats recommendation Dave Pell has published in NextDraft since 2016.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23188f8b%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EW%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="ww-app" class="ww">
+  <header class="ww-head">
+    <h1>Weekend Whats</h1>
+    <p class="ww-dek">Every Friday, Dave closes NextDraft with what to watch, read, hear and more.
+      Here's all of it, <span id="ww-span">since 2016</span>.</p>
+  </header>
+
+  <section class="ww-controls" aria-label="Search and filters">
+    <label class="ww-search">
+      <span class="ww-sr">Search</span>
+      <input id="ww-q" type="search" placeholder="Search" autocomplete="off">
+    </label>
+    <div id="ww-labels" class="ww-chips" role="group" aria-label="Dave's labels"></div>
+    <nav id="ww-years" class="ww-years" aria-label="Jump to year"></nav>
+    <div class="ww-meta">
+      <p id="ww-count" aria-live="polite"></p>
+      <button id="ww-clear" class="ww-link" type="button" hidden>Clear</button>
+      <button id="ww-random" class="ww-link" type="button">Surprise me</button>
+    </div>
+  </section>
+
+  <section id="ww-pick" class="ww-pick" hidden aria-live="polite"></section>
+  <main id="ww-list" class="ww-list"></main>
+  <footer class="ww-foot" id="ww-foot"></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

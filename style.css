@@ -1,0 +1,80 @@
+/* Weekend Whats archive. Scoped to .ww so it can sit inside a WordPress theme.
+   Colors from nextdraft.com (teal #188f8b); Barlow Semi Condensed / Source Sans 3 stand in for Verlag / Ideal Sans. */
+:root {
+  --ww-bg: #ffffff; --ww-panel: #f6f6f6; --ww-ink: #111; --ww-ink-2: #333; --ww-muted: #5b5b66; --ww-faint: #7c7c7c;
+  --ww-line: #d9d9d9; --ww-teal: #188f8b; --ww-teal-ink: #fff; --ww-teal-soft: #eaf4f3; --ww-warn: #9a5b0c;
+  --ww-f-head: "Barlow Semi Condensed", "Helvetica Neue", Arial, sans-serif;
+  --ww-f-body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+/* Always white, whatever the reader's light/dark setting. */
+html { color-scheme: light; background: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ww-ink); }
+.ww { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; font: 17px/1.55 var(--ww-f-body); -webkit-font-smoothing: antialiased; }
+.ww button, .ww select, .ww input { font: inherit; color: inherit; }
+.ww :focus-visible { outline: 2px solid var(--ww-teal); outline-offset: 2px; border-radius: 4px; }
+.ww-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+
+.ww-head { text-align: center; margin-bottom: 26px; }
+.ww-head h1 { font: 800 40px/1 var(--ww-f-head); margin: 6px 0 8px; letter-spacing: -.3px; text-transform: uppercase; }
+.ww-dek { margin: 0 auto; color: var(--ww-muted); max-width: 52ch; }
+
+.ww-controls { display: grid; gap: 16px; margin-bottom: 10px; }
+.ww-search { display: block; width: 100%; max-width: 440px; margin: 0 auto; }
+.ww-search input { width: 100%; padding: 12px 12px; border: 1px solid var(--ww-muted); border-radius: 2px; background: var(--ww-bg); font-size: 19px; }
+.ww-search input:focus { border-color: var(--ww-teal); outline: none; }
+.ww-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.ww-chip { border: 1px solid var(--ww-line); background: var(--ww-bg); border-radius: 999px; padding: 4px 11px; cursor: pointer; font-size: 14.5px; line-height: 1.3; }
+.ww-chip:hover:not(:disabled) { border-color: var(--ww-teal); }
+.ww-chip .ww-n { color: var(--ww-faint); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ww-chip[aria-pressed="true"] { background: var(--ww-teal); border-color: var(--ww-teal); color: var(--ww-teal-ink); }
+.ww-chip[aria-pressed="true"] .ww-n { color: inherit; opacity: .8; }
+.ww-chip:disabled { opacity: .4; cursor: default; }
+.ww-years { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font: 700 17px/1.2 var(--ww-f-head); }
+.ww-years a { color: var(--ww-muted); text-decoration: none; }
+.ww-years a:hover { color: var(--ww-teal); }
+.ww-meta { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 15px; color: var(--ww-muted); }
+.ww-meta p { margin: 0; }
+.ww-link { background: none; border: 0; padding: 2px; color: var(--ww-teal); cursor: pointer; font-weight: 600; font-size: 15px; }
+
+/* One section per year, styled like the NextDraft archive: small grey kicker, huge bold date line, numbered list. */
+.ww-list { max-width: 680px; margin: 0 auto; }
+.ww-year { padding-top: 30px; scroll-margin-top: 12px; }
+.ww-kicker { margin: 0; font: 500 21px/1.2 var(--ww-f-head); letter-spacing: .6px; text-transform: uppercase; color: var(--ww-faint); }
+.ww-year-h { margin: 2px 0 14px; font: 800 92px/.95 var(--ww-f-head); letter-spacing: -1px; }
+.ww-items { margin: 0 0 8px; padding-left: 2.1em; }
+.ww-year-more { display: flex; align-items: center; gap: 16px; margin: 4px 0 20px 2.1em; }
+.ww-more-btn { padding: 8px 18px; border: 1px solid var(--ww-ink); border-radius: 999px; background: var(--ww-bg); cursor: pointer; font: 600 15px/1.1 var(--ww-f-head); letter-spacing: .4px; text-transform: uppercase; }
+.ww-more-btn:hover { background: var(--ww-ink); color: var(--ww-bg); }
+.ww-item { padding: 6px 0 8px; font-size: 19px; }
+.ww-item::marker { color: var(--ww-ink-2); }
+.ww-item-h { display: block; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--ww-ink); line-height: 1.35; }
+.ww-item-h:hover, .ww-item-h[aria-expanded="true"] { color: var(--ww-teal); }
+.ww-item-meta { display: block; font-size: 14px; color: var(--ww-faint); }
+.ww-item-more { margin: 8px 0 6px; padding: 2px 0 2px 14px; border-left: 3px solid var(--ww-teal); font-size: 17px; }
+
+.ww-body { margin: 6px 0 0; color: var(--ww-ink-2); overflow-wrap: anywhere; }
+.ww-body a { color: var(--ww-teal); text-decoration: underline; text-underline-offset: 2px; }
+.ww-body a.ww-dead { color: var(--ww-faint); text-decoration-style: dotted; }
+.ww-note { margin: 8px 0 0; font-size: 14.5px; color: var(--ww-warn); }
+.ww-actions { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font: 600 15px/1.3 var(--ww-f-head); letter-spacing: .3px; }
+.ww-actions a { color: var(--ww-teal); text-decoration: none; }
+.ww-actions a:hover { text-decoration: underline; }
+
+.ww-pick { position: relative; max-width: 680px; margin: 18px auto 0; background: var(--ww-teal-soft); border-radius: 8px; padding: 14px 48px 16px 18px; }
+.ww .ww-x { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; cursor: pointer; font-size: 26px; line-height: 1; color: var(--ww-muted); }
+.ww .ww-x:hover { background: rgba(0,0,0,.07); color: var(--ww-ink); }
+.ww-pick .ww-kicker { font-size: 14px; }
+.ww-pick .ww-link { font-size: 14px; text-transform: none; }
+.ww-pick-h { margin: 6px 0 2px; font: 700 26px/1.15 var(--ww-f-head); }
+.ww-empty { padding: 30px 0; text-align: center; color: var(--ww-muted); }
+.ww-foot { max-width: 680px; margin: 40px auto 0; padding-top: 14px; border-top: 1px solid var(--ww-line); font-size: 13.5px; color: var(--ww-faint); }
+
+@media (max-width: 640px) {
+  .ww { padding-top: 18px; font-size: 16px; }
+  .ww-head h1 { font-size: 32px; }
+  .ww-year-h { font-size: 64px; }
+  .ww-kicker { font-size: 17px; }
+  .ww-item { font-size: 17px; }
+}
